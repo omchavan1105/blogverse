@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BlogVerse — Discover amazing stories, insights, and ideas from writers around the world. A premium blogging platform.">
+  <meta name="keywords" content="blog, stories, articles, writing, technology, lifestyle, travel">
+  <meta name="author" content="BlogVerse">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta property="og:title" content="BlogVerse — Discover Amazing Stories">
+  <meta property="og:description" content="A premium blogging platform for modern storytellers.">
+  <meta property="og:type" content="website">
+  <title>BlogVerse — Discover Amazing Stories</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- ========== Navigation ========== -->
+    <nav class="navbar" id="navbar">
+      <div class="container">
+        <a href="index.html" class="nav-logo">BlogVerse</a>
+
+        <div class="nav-links" id="navLinks">
+          <a href="index.html" class="nav-link active">
+            <span class="nav-link-icon">🏠</span>
+            Home
+          </a>
+          <a href="create.html" class="nav-link">
+            <span class="nav-link-icon">✍️</span>
+            Create
+          </a>
+          <a href="#" class="nav-link nav-cta" id="loginBtn">
+            <span class="nav-link-icon">🔐</span>
+            Login
+          </a>
+        </div>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ========== Main Content ========== -->
+    <main class="main-content">
+
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Powered by creativity
+          </div>
+
+          <h1 class="hero-title">
+            Discover <span class="gradient-text">Amazing Stories</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Explore thought-provoking articles, creative insights, and powerful narratives from writers and thinkers around the world.
+          </p>
+
+          <div class="hero-actions">
+            <a href="create.html" class="btn btn-primary btn-lg">
+              <span class="btn-icon">✨</span>
+              Start Writing
+            </a>
+            <a href="#blogSection" class="btn btn-secondary btn-lg">
+              <span class="btn-icon">📖</span>
+              Explore Blogs
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search Section -->
+      <section class="search-section" id="blogSection">
+        <div class="container">
+          <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              class="search-input"
+              id="searchInput"
+              placeholder="Search blogs by title, category, or tags..."
+              autocomplete="off"
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Blog Grid Section -->
+      <section class="container">
+        <div class="section-header">
+          <h2 class="section-title">Latest Stories</h2>
+          <span class="section-count" id="blogCount">0 articles</span>
+        </div>
+
+        <!-- Blog Cards Grid -->
+        <div class="blog-grid" id="blogGrid">
+          <!-- Blog cards will be injected here by JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="emptyState">
+          <div class="empty-state-icon">📝</div>
+          <h3 class="empty-state-title">No blogs yet</h3>
+          <p class="empty-state-text">
+            Create your first blog and share your thoughts with the world. It only takes a moment!
+          </p>
+          <a href="create.html" class="btn btn-primary">
+            <span class="btn-icon">✍️</span>
+            Create Your First Blog
+          </a>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="spinner-overlay" id="loadingSpinner">
+          <div class="spinner spinner-lg"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ========== Footer ========== -->
+    <footer class="footer">
+      <div class="container">
+        <span class="footer-brand">BlogVerse</span>
+        <p class="footer-text">&copy; 2026 BlogVerse. Crafted with 💜 for storytellers.</p>
+        <div class="footer-links">
+          <a href="#" class="footer-link">Privacy</a>
+          <a href="#" class="footer-link">Terms</a>
+          <a href="#" class="footer-link">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- JavaScript -->
+  <script src="js/api.js"></script>`n  <script src="js/app.js"></script>
+</body>
+</html>

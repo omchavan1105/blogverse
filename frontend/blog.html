@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Read this blog post on BlogVerse — a premium blogging platform for modern storytellers.">
+  <meta name="keywords" content="blog post, article, BlogVerse, read">
+  <meta name="author" content="BlogVerse">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta property="og:type" content="article">
+  <title>Blog Post — BlogVerse</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- ========== Navigation ========== -->
+    <nav class="navbar" id="navbar">
+      <div class="container">
+        <a href="index.html" class="nav-logo">BlogVerse</a>
+
+        <div class="nav-links" id="navLinks">
+          <a href="index.html" class="nav-link">
+            <span class="nav-link-icon">🏠</span>
+            Home
+          </a>
+          <a href="create.html" class="nav-link">
+            <span class="nav-link-icon">✍️</span>
+            Create
+          </a>
+          <a href="#" class="nav-link nav-cta" id="loginBtn">
+            <span class="nav-link-icon">🔐</span>
+            Login
+          </a>
+        </div>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ========== Main Content ========== -->
+    <main class="main-content">
+      <div class="container">
+        <div class="blog-view">
+
+          <!-- Back Link -->
+          <a href="index.html" class="blog-view-back">
+            ← Back to all blogs
+          </a>
+
+          <!-- Loading Spinner -->
+          <div class="spinner-overlay" id="blogLoadingSpinner">
+            <div class="spinner spinner-lg"></div>
+          </div>
+
+          <!-- Blog Article -->
+          <article id="blogArticle" class="hidden">
+
+            <!-- Category Badge -->
+            <span class="blog-view-category" id="blogCategory">Category</span>
+
+            <!-- Blog Title -->
+            <h1 class="blog-view-title" id="blogTitle">Blog Title</h1>
+
+            <!-- Meta Information -->
+            <div class="blog-view-meta">
+              <div class="blog-view-meta-item">
+                <span class="blog-view-meta-icon">👤</span>
+                <span id="blogAuthor">Author</span>
+              </div>
+              <span class="blog-view-meta-divider"></span>
+              <div class="blog-view-meta-item">
+                <span class="blog-view-meta-icon">📅</span>
+                <span id="blogDate">Date</span>
+              </div>
+              <span class="blog-view-meta-divider"></span>
+              <div class="blog-view-meta-item">
+                <span class="blog-view-meta-icon">⏱️</span>
+                <span id="blogReadTime">5 min read</span>
+              </div>
+            </div>
+
+            <!-- Blog Image -->
+            <img
+              class="blog-view-image hidden"
+              id="blogImage"
+              alt="Blog cover image"
+              loading="lazy"
+            >
+
+            <!-- Blog Content -->
+            <div class="blog-view-content" id="blogContent">
+              <!-- Content will be injected by JavaScript -->
+            </div>
+
+            <!-- Tags -->
+            <div class="blog-view-tags" id="blogTags">
+              <!-- Tags will be injected by JavaScript -->
+            </div>
+
+            <!-- Action Buttons (visible to author) -->
+            <div class="blog-view-actions" id="blogActions">
+              <a href="#" class="btn btn-primary" id="editBlogLink">
+                <span class="btn-icon">✏️</span>
+                Edit Blog
+              </a>
+              <button class="btn btn-danger" id="deleteBlogBtn">
+                <span class="btn-icon">🗑️</span>
+                Delete Blog
+              </button>
+              <a href="index.html" class="btn btn-secondary">
+                <span class="btn-icon">🏠</span>
+                Back to Home
+              </a>
+            </div>
+
+          </article>
+
+          <!-- Empty / Error State -->
+          <div class="empty-state hidden" id="blogErrorState">
+            <div class="empty-state-icon">😔</div>
+            <h3 class="empty-state-title">Blog not found</h3>
+            <p class="empty-state-text">
+              The blog you're looking for doesn't exist or may have been removed.
+            </p>
+            <a href="index.html" class="btn btn-primary">
+              <span class="btn-icon">🏠</span>
+              Go Back Home
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- ========== Footer ========== -->
+    <footer class="footer">
+      <div class="container">
+        <span class="footer-brand">BlogVerse</span>
+        <p class="footer-text">&copy; 2026 BlogVerse. Crafted with 💜 for storytellers.</p>
+        <div class="footer-links">
+          <a href="#" class="footer-link">Privacy</a>
+          <a href="#" class="footer-link">Terms</a>
+          <a href="#" class="footer-link">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- JavaScript -->
+  <script src="js/api.js"></script>`n  <script src="js/app.js"></script>
+</body>
+</html>

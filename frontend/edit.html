@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Edit your blog post on BlogVerse. Update content, refine your story, and republish.">
+  <meta name="keywords" content="edit blog, update article, BlogVerse">
+  <meta name="author" content="BlogVerse">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta name="robots" content="noindex">
+  <title>Edit Blog — BlogVerse</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- ========== Navigation ========== -->
+    <nav class="navbar" id="navbar">
+      <div class="container">
+        <a href="index.html" class="nav-logo">BlogVerse</a>
+
+        <div class="nav-links" id="navLinks">
+          <a href="index.html" class="nav-link">
+            <span class="nav-link-icon">🏠</span>
+            Home
+          </a>
+          <a href="create.html" class="nav-link">
+            <span class="nav-link-icon">✍️</span>
+            Create
+          </a>
+          <a href="#" class="nav-link nav-cta" id="loginBtn">
+            <span class="nav-link-icon">🔐</span>
+            Login
+          </a>
+        </div>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ========== Main Content ========== -->
+    <main class="main-content">
+      <div class="container">
+        <div class="form-page">
+
+          <!-- Back Link -->
+          <a href="index.html" class="blog-view-back">
+            ← Back to all blogs
+          </a>
+
+          <!-- Page Header -->
+          <div class="form-page-header">
+            <h1>Edit Blog</h1>
+            <p>Refine your content, update details, and republish your story.</p>
+          </div>
+
+          <!-- Loading Spinner (shown while fetching blog data) -->
+          <div class="spinner-overlay hidden" id="editLoadingSpinner">
+            <div class="spinner spinner-lg"></div>
+          </div>
+
+          <!-- Form Card -->
+          <div class="form-card" id="editFormCard">
+            <form id="editForm" novalidate>
+
+              <!-- Title -->
+              <div class="form-group">
+                <label for="editBlogTitle" class="form-label">
+                  Title <span class="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  class="form-input"
+                  id="editBlogTitle"
+                  name="title"
+                  placeholder="Enter a captivating title for your blog..."
+                  required
+                  maxlength="150"
+                >
+              </div>
+
+              <!-- Category -->
+              <div class="form-group">
+                <label for="editBlogCategory" class="form-label">
+                  Category <span class="required">*</span>
+                </label>
+                <select class="form-select" id="editBlogCategory" name="category" required>
+                  <option value="" disabled>Select a category</option>
+                  <option value="Technology">Technology</option>
+                  <option value="Lifestyle">Lifestyle</option>
+                  <option value="Travel">Travel</option>
+                  <option value="Food">Food</option>
+                  <option value="Education">Education</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <!-- Tags -->
+              <div class="form-group">
+                <label for="editBlogTags" class="form-label">Tags</label>
+                <input
+                  type="text"
+                  class="form-input"
+                  id="editBlogTags"
+                  name="tags"
+                  placeholder="e.g. javascript, web development, tutorial"
+                >
+                <span class="form-hint">Separate multiple tags with commas.</span>
+              </div>
+
+              <!-- Image URL -->
+              <div class="form-group">
+                <label for="editBlogImage" class="form-label">Cover Image URL</label>
+                <input
+                  type="url"
+                  class="form-input"
+                  id="editBlogImage"
+                  name="image"
+                  placeholder="https://example.com/your-image.jpg"
+                >
+                <span class="form-hint">Paste a direct link to an image. Recommended size: 1200×630px.</span>
+              </div>
+
+              <!-- Content -->
+              <div class="form-group">
+                <label for="editBlogContent" class="form-label">
+                  Content <span class="required">*</span>
+                </label>
+                <textarea
+                  class="form-textarea"
+                  id="editBlogContent"
+                  name="content"
+                  placeholder="Write your blog content here..."
+                  rows="12"
+                  required
+                ></textarea>
+              </div>
+
+              <!-- Actions -->
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg">
+                  <span class="btn-icon">💾</span>
+                  Update Blog
+                </button>
+                <button type="button" class="btn btn-danger btn-lg" id="deleteBlogBtn">
+                  <span class="btn-icon">🗑️</span>
+                  Delete
+                </button>
+                <a href="index.html" class="btn btn-secondary btn-lg">
+                  Cancel
+                </a>
+              </div>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- ========== Footer ========== -->
+    <footer class="footer">
+      <div class="container">
+        <span class="footer-brand">BlogVerse</span>
+        <p class="footer-text">&copy; 2026 BlogVerse. Crafted with 💜 for storytellers.</p>
+        <div class="footer-links">
+          <a href="#" class="footer-link">Privacy</a>
+          <a href="#" class="footer-link">Terms</a>
+          <a href="#" class="footer-link">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- JavaScript -->
+  <script src="js/api.js"></script>`n  <script src="js/app.js"></script>
+</body>
+</html>
